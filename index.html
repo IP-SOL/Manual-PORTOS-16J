@@ -23,7 +23,7 @@ table{border-collapse:collapse;margin:.6rem 0 1rem;width:100%}th,td{text-align:l
 <li><strong>PORTOSで記録した信号をARAMISで処理します。</strong> ARAMISで後処理を選択し、記録した <code>_ANA24.bin</code> ファイルを開いて処理を開始します。以下の例では、ARAMISがGPS L1 C/A信号とL5信号をロックを失わずに連続して追尾しており、PORTOSで記録した信号の品質の高さがわかります。</li></ol>
 <p>分割記録の場合は、最初のDIFファイルに <code>_000.bin</code> を指定し、<strong>Multiple files</strong>を有効にして、対応する <code>.lst</code> ファイルを選択します。Streamerは記録ファイルを閉じた後、同じフォルダーにこのリストを作成します。リストには2番目以降のファイルのフルパスが記録順に並びます。</p>
 <h3>信号の記録例</h3>
-<p>Streamerで信号を記録し、記録後にARAMISで処理しました。比較のため、記録中は同じアンテナに分配器を介して接続したu-blox受信機でリアルタイムの受信状況を確認しました。</p>
+<p>Streamerで信号を1時間記録し、記録後にARAMISで処理しました。比較のため、記録中は同じアンテナに分配器を介して接続したu-blox受信機でリアルタイムの受信状況を確認しました。</p>
 <p>アンテナは実験室の窓のすぐ外、建物の外壁のそばに設置しました。天空の約半分が遮られ、周囲には樹木が生い茂り、壁面からの反射によるマルチパスが強い環境です。この厳しい条件でPORTOSを用いて記録した信号をARAMISで処理したところ、良好な衛星追尾が得られました。u-blox受信機でも、衛星ごとの受信信号レベルの傾向とL5信号の受信状況は同様でした。</p>
 <figure><img src="figures/ARAMIS.jpg" alt="PORTOSの記録データを処理した際のARAMISの追尾画面。"><figcaption>PORTOSの記録データを処理した際のARAMISの追尾画面</figcaption></figure>
 <figure><img src="figures/Ublox.jpg" alt="PORTOSでの記録中に同じアンテナで受信したu-bloxの信号レベル表示。"><figcaption>PORTOSでの記録中に取得したu-blox受信機のリアルタイム表示</figcaption></figure>

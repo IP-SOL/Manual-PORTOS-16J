@@ -20,7 +20,7 @@ table{border-collapse:collapse;margin:.6rem 0 1rem;width:100%}th,td{text-align:l
 <section id="aramis"><h2>C. ARAMISによる信号の確認と記録</h2>
 <p>リアルタイム受信と記録データの処理には、どちらもお使いのPORTOSに付属する機種別の受信機設定を使用します。</p>
 <ol><li><strong>記録前にARAMISで受信系の設定と記録対象の信号を確認します。</strong> ARAMISでリアルタイム動作を選択し、受信機を起動します。追尾画面でGPS L1 C/A信号とL5信号の追尾を確認できれば、記録を開始できます。</li>
-<li><strong>ARAMISで記録した信号を確認します。</strong> ARAMISで後処理を選択し、記録した <code>_ANA24.bin</code> ファイルを開いて処理を開始します。GPS L1 C/A信号とL5信号をロックを失わずに連続して追尾できることを確認します。記録データから1ビットでも抜けて後続のサンプルのビット位置がずれると、追尾が途切れることがあります。</li></ol>
+<li><strong>PORTOSで記録した信号をARAMISで処理します。</strong> ARAMISで後処理を選択し、記録した <code>_ANA24.bin</code> ファイルを開いて処理を開始します。以下の例では、ARAMISがGPS L1 C/A信号とL5信号をロックを失わずに連続して追尾しており、PORTOSで記録した信号の品質の高さがわかります。</li></ol>
 <p>分割記録の場合は、最初のDIFファイルに <code>_000.bin</code> を指定し、<strong>Multiple files</strong>を有効にして、対応する <code>.lst</code> ファイルを選択します。Streamerは記録ファイルを閉じた後、同じフォルダーにこのリストを作成します。リストには2番目以降のファイルのフルパスが記録順に並びます。</p>
 <h3>信号の記録例</h3>
 <p>Streamerで信号を記録し、記録後にARAMISで処理しました。比較のため、記録中は同じアンテナに分配器を介して接続したu-blox受信機でリアルタイムの受信状況を確認しました。</p>

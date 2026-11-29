@@ -21,7 +21,7 @@ table{border-collapse:collapse;margin:.6rem 0 1rem;width:100%}th,td{text-align:l
 <ol><li><strong>リアルタイムで受信を確認する場合：</strong>Streamerを終了します。ARAMISでリアルタイム動作を選択して受信機を起動し、追尾画面でGPS L1 C/A信号とL5信号の追尾状況を確認します。</li>
 <li><strong>Streamerの記録データを処理する場合：</strong>ARAMISで後処理を選択し、記録した <code>_ANA24.bin</code> ファイルを開いて処理を開始します。分割記録の場合は、最初のDIFファイルに <code>_000.bin</code> を指定し、<strong>Multiple files</strong>を有効にして、対応する <code>.lst</code> ファイルを選択します。Streamerは記録ファイルを閉じた後、同じフォルダーにこのリストを作成します。リストには2番目以降のファイルのフルパスが記録順に並びます。ファイルを移動した場合は、リスト内のパスを更新します。リアルタイム受信時と同様に、両帯域の追尾状況を確認します。</li>
 <li><strong>ARAMISで記録する場合：</strong>リアルタイム動作を選択します。<code>C:\IRX\irx_receiver_cfg.txt</code> の31行目にある <code>Min_to_record</code> に記録時間を分単位で設定します。例えば <code>Min_to_record: 8</code> は8分間の記録を指定します。ファイルを保存し、ARAMISの上部パネルで<strong>Config</strong>、<strong>Record</strong>の順にクリックします。</li></ol>
-<h3>リアルタイム受信例</h3><p>実験室の窓からアンテナを外に出し、天空の約半分が遮られた状態で受信しました。アンテナ信号を分配器でPORTOSとu-blox受信機に分配しました。比較のため、u-blox受信機での受信信号レベルも示します。</p>
+<h3>リアルタイム受信例</h3><p>アンテナを実験室の窓から屋外に出し、建物の外壁のすぐそばに設置しました。天空の約半分が遮られ、周囲には樹木が生い茂り、壁面からの反射によるマルチパスが強い環境です。この厳しい受信条件でも、PORTOSとARAMISは良好な衛星追尾性能を示しました。同じアンテナに分配器を介して接続したu-blox受信機でも、衛星ごとの受信信号レベルに同様の傾向が見られます。</p>
 <figure><img src="figures/ARAMIS.jpg" alt="実験室の窓の外に設置したアンテナで受信したときのARAMISの追尾画面。"><figcaption>ARAMISの追尾画面</figcaption></figure>
 <figure><img src="figures/Ublox.jpg" alt="同じアンテナに分配器を介して接続したu-blox受信機の信号レベル表示。"><figcaption>同じアンテナを使用したu-blox受信機の受信信号レベル</figcaption></figure>
 <p>標準版のARAMISは、信号レベルがしきい値を超えた衛星を表示します。別のしきい値が必要な場合は、IP-Solutionsにお問い合わせください。StreamerはPORTOSが出力するL1・L5の全サンプルを記録します。ARAMISの表示しきい値は記録データに影響しません。</p>

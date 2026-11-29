@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PORTOS L1/L5 評価マニュアル</title>
+<style>
+*{box-sizing:border-box}html{background:#eff3f5;color:#182f42;font:17px/1.55 "Yu Gothic","Meiryo",Arial,sans-serif}body{margin:0 auto;max-width:52rem;background:white;padding:clamp(1.1rem,5vw,3.4rem)}header{border-top:5px solid #19716e;padding-top:1rem}header p,footer,figcaption{color:#465c68}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.12;margin:.4rem 0}h2{font-size:1.45rem;line-height:1.25;margin:0 0 .8rem}section{border-top:1px solid #cad6da;margin-top:1.6rem;padding-top:1.3rem}nav{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem}a{color:#116866}li{margin:.5rem 0}ol,ul{padding-left:1.55em}code{font-size:.91em;overflow-wrap:anywhere}figure{margin:1rem 0}img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #bac7cd}figcaption,footer{font-size:.86rem;margin-top:.35rem}footer{border-top:1px solid #cad6da;padding-top:1rem;margin-top:2rem}@media print{html{background:white;font-size:10pt}body{padding:0}nav{display:none}h2{break-after:avoid}li,figure{break-inside:avoid}img{max-height:80mm}}
+table{border-collapse:collapse;margin:.6rem 0 1rem;width:100%}th,td{text-align:left;padding:.4rem;border-bottom:1px solid #cad6da}thead{background:#eff3f5}</style></head><body><header><p>IP-Solutions</p><h1>PORTOS L1/L5 評価マニュアル</h1><p>PORTOSの接続、StreamerによるL1・L5信号の同時記録、ARAMISによる受信確認の手順を説明します。</p></header>
+<nav aria-label="目次"><a href="#portos">A. PORTOS</a><a href="#streamer">B. Streamer</a><a href="#aramis">C. ARAMIS</a><a href="#recording">D. 記録時の注意事項</a><a href="#format">E. 設定と記録形式</a></nav>
+<main><section id="portos"><h2>A. PORTOSの接続と電源投入</h2>
+<p>L1/L5対応アンテナ、アンテナケーブル、ホストPCを用意します。PORTOS本体用の電源アダプターとUSBケーブルは両機種に付属します。A1-R4-U2には、SMA DCブロック、バイアスティー、およびバイアスティー用の5 V電源も付属します。</p>
+<ol><li>機種に応じてアンテナを接続します。
+<ul><li><strong>A1-R4-U2：</strong>PORTOSのSMA入力とバイアスティーの<strong>RF</strong>端子の間にSMA DCブロックを接続します。アンテナケーブルを<strong>RF+DC</strong>端子に、付属のアンテナ給電用5 V電源を<strong>DC</strong>入力端子に接続します。</li>
+<li><strong>A1-R4-U3：</strong>アンテナケーブルをPORTOSのSMA入力に直接接続します。</li></ul></li>
+<li>付属の<strong>5 V AC/DCアダプター</strong>でPORTOSをコンセントに接続します。<strong>中央のLED</strong>が点灯します。ウォームアップのため<strong>5分間</strong>待ちます。簡易試験の場合は<strong>1分間</strong>が目安です。</li>
+<li>付属のUSBケーブルでPORTOSをホストPCに直接接続します。USB接続が確立すると<strong>左のLED</strong>が点灯し、その直後にプログラムの書き込みが完了すると<strong>右のLED</strong>が点灯します。</li></ol></section>
+<section id="streamer"><h2>B. Streamerによる記録</h2><ol>
+<li>Streamerを起動し、<strong>Duration (min)</strong>に記録時間を分単位で入力します。A1-R4-U2では、記録先のSSDに<strong>1時間あたり約88.5 GB</strong>の空き容量が必要です。</li>
+<li><strong>X</strong>ボタンの横に表示される保存先を確認します。ファイル名を指定する場合は、まず<strong>X</strong>をクリックして既定のファイル名を表示し、入力欄で編集します。記録ごとに新しいファイル名を使用します。</li>
+<li><strong>Record</strong>をクリックします。設定した時間が経過すると記録は自動的に終了します。</li></ol>
+<figure><img src="figures/Streamer.jpg" alt="Streamerの記録画面。Duration (min)、ファイル名欄の横のXボタン、Recordボタンの位置。"><figcaption>Streamerの記録画面（A1-R4-U2、A1-R4-U3共通）</figcaption></figure>
+<p>画面例のファイル名 <code>D:/IRX/11-27-20261357_ANA24.bin</code> は、PCの現地時刻で2026年11月27日13時57分に付けられたものです。命名形式は <code>MM-DD-YYYYHHMM_ANA24.bin</code> です。<strong>Multiple files</strong>を選択すると、分割ファイルの末尾には <code>_000.bin</code>、<code>_001.bin</code> のように連番が付きます。</p></section>
+<section id="aramis"><h2>C. ARAMISによる受信確認と記録</h2><p>リアルタイム受信と記録データの処理には、どちらもお使いのPORTOSに付属する機種別の受信機設定を使用します。</p>
+<ol><li><strong>リアルタイムで受信を確認する場合：</strong>Streamerを終了します。ARAMISでリアルタイム動作を選択して受信機を起動し、追尾画面でGPS L1 C/A信号とL5信号の追尾状況を確認します。</li>
+<li><strong>Streamerの記録データを処理する場合：</strong>ARAMISで後処理を選択し、記録した <code>_ANA24.bin</code> ファイルを開いて処理を開始します。分割記録の場合は、最初のDIFファイルに <code>_000.bin</code> を指定し、<strong>Multiple files</strong>を有効にして、対応する <code>.lst</code> ファイルを選択します。Streamerは記録ファイルを閉じた後、同じフォルダーにこのリストを作成します。リストには2番目以降のファイルのフルパスが記録順に並びます。ファイルを移動した場合は、リスト内のパスを更新します。リアルタイム受信時と同様に、両帯域の追尾状況を確認します。</li>
+<li><strong>ARAMISで記録する場合：</strong>リアルタイム動作を選択します。<code>C:\IRX\irx_receiver_cfg.txt</code> の31行目にある <code>Min_to_record</code> に記録時間を分単位で設定します。例えば <code>Min_to_record: 8</code> は8分間の記録を指定します。ファイルを保存し、ARAMISの上部パネルで<strong>Config</strong>、<strong>Record</strong>の順にクリックします。</li></ol>
+<h3>リアルタイム受信例</h3><p>実験室の窓からアンテナを外に出し、天空の約半分が遮られた状態で受信しました。アンテナ信号を分配器でPORTOSとu-blox受信機に分配しました。比較のため、u-blox受信機での受信信号レベルも示します。</p>
+<figure><img src="figures/ARAMIS.jpg" alt="実験室の窓の外に設置したアンテナで受信したときのARAMISの追尾画面。"><figcaption>ARAMISの追尾画面</figcaption></figure>
+<figure><img src="figures/Ublox.jpg" alt="同じアンテナに分配器を介して接続したu-blox受信機の信号レベル表示。"><figcaption>同じアンテナを使用したu-blox受信機の受信信号レベル</figcaption></figure>
+<p>標準版のARAMISは、信号レベルがしきい値を超えた衛星を表示します。別のしきい値が必要な場合は、IP-Solutionsにお問い合わせください。StreamerはPORTOSが出力するL1・L5の全サンプルを記録します。ARAMISの表示しきい値は記録データに影響しません。</p>
+<p>詳細は、<cite>ARAMIS User Manual</cite>の「Receiver configuration」および「Record RF signals」を参照してください。</p></section>
+<section id="recording"><h2>D. 連続記録のためのPC設定</h2><ul><li><strong>Windows Pro</strong>を使用し、記録先を内蔵SSDに設定します。記録中は他のUSBデバイスの使用を控えてください。</li>
+<li>ネットワークサービスやバックグラウンド更新による記録の中断を防ぐため、記録前に有線LANとWi-Fiを切断します。</li>
+<li>不要なプログラムを終了します。ネットワークを切断した状態で、記録中はウイルス対策ソフトのスキャンを一時停止します。ネットワークに再接続する前にスキャンを再開してください。</li></ul></section>
+<section id="format"><h2>E. 設定と記録ファイル形式</h2><table><thead><tr><th scope="col">項目</th><th scope="col">A1-R4-U2（USB 2.0）</th><th scope="col">A1-R4-U3（USB 3.0）</th></tr></thead><tbody>
+<tr><th scope="row">L1・L5同時記録時の複素サンプリングレート（各帯域）</th><td>24.576 MS/s</td><td>32.736 MS/s</td></tr>
+<tr><th scope="row">GPS L1 記録時のIF（RF 1575.42 MHz）</th><td>4.604 MHz</td><td>0 MHz（複素ベースバンド、ARAMIS受信機設定値）</td></tr>
+<tr><th scope="row">GPS L1 フィルター帯域幅</th><td>2.5 MHz</td><td>2.5 MHzまたは4.2 MHz</td></tr>
+<tr><th scope="row">GPS L5 記録時のIF（RF 1176.45 MHz）</th><td>+6.018 MHz</td><td>0 MHz（複素ベースバンド、ARAMIS受信機設定値）</td></tr>
+<tr><th scope="row">GPS L5 フィルター帯域幅</th><td>8.7 MHz（IF中心周波数 +3.300 MHz）</td><td>標準 23.4 MHz、オプション 36 MHz</td></tr></tbody></table>
+<p>A1-R4-U2（設定16）は、各帯域のI成分とQ成分をそれぞれ2ビットで記録します。同機のフィルター帯域幅は公称3 dB帯域幅です。</p>
+<p>A1-R4-U2のL5用5次フィルターの公称RF通過帯域は<strong>1169.382～1178.082 MHz</strong>です。GPS L5搬送波周波数を基準に、下側に7.068 MHz、上側に1.632 MHzの範囲に相当します。</p>
+<h3>ANA24ファイルの読み出し</h3><p>バイナリファイルにはヘッダーがありません。先頭（バイト0）から時系列順に読み出します。各バイトには、同一時刻のL1とL5の複素サンプルが1個ずつ格納されています。ビット7が最上位ビットです。</p>
+<table><thead><tr><th scope="col">ビット7–6</th><th scope="col">ビット5–4</th><th scope="col">ビット3–2</th><th scope="col">ビット1–0</th></tr></thead><tbody><tr><td>L1 I</td><td>L1 Q</td><td>L5 I</td><td>L5 Q</td></tr></tbody></table>
+<p>4つのフィールドはいずれも符号なしコードです。コード0、1、2、3は、それぞれ相対レベル−3、−1、+1、+3に対応します。例えば <code>0xE4</code> の場合、コード値はL1が I=3、Q=2、L5が I=1、Q=0 です。復号後、ARAMISはL1のQ成分とL5のI成分の符号を反転し、L1のI成分とL5のQ成分はそのまま使用します。</p>
+<p>ANA24形式の記録データ量は、両帯域を合わせて<strong>毎秒24,576,000バイト</strong>です。ファイルサイズ（バイト）を24,576,000で割ると、記録時間（秒）が得られます。</p></section></main>
+<footer>IP-Solutions Satellite Applications Inc. · 日本語版（原版：2026年11月27日）</footer></body></html>
